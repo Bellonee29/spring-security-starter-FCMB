@@ -1,0 +1,64 @@
+server:
+  port: 8070
+
+spring:
+  application:
+    name: sample-security-application
+  
+  # H2 Database Configuration
+  datasource:
+    url: jdbc:h2:mem:securitydb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  
+  # JPA Configuration
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+  
+  # H2 Console (for debugging)
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+# Security Starter Configuration
+security:
+  enabled: true
+  
+  jwt:
+    # Secret key for JWT signing (min 256 bits/32 bytes)
+    # In production, use environment variable or secrets manager
+    secret: "ThisIsAVerySecureSecretKeyForJWTTokenGenerationAndValidation123456789"
+    expiration-ms: 3600000  # 1 hour
+    issuer: "sample-security-application"
+    audience: "sample-api"
+  
+  # Public endpoints that don't require authentication
+  public-endpoints:
+    - /api/public/**
+    - /api/auth/**
+    - /h2-console/**
+    - /actuator/health
+  
+  # Enable audit logging
+  enable-audit-logging: true
+  
+  # Expose detailed errors (only for development)
+  expose-detailed-errors: true
+
+# Logging Configuration
+logging:
+  level:
+    root: INFO
+    com.security: DEBUG
+    com.sample: DEBUG
+    org.springframework.security: DEBUG
+  pattern:
+    console: "%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"

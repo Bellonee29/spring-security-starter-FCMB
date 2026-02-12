@@ -1,0 +1,35 @@
+server:
+  port: 0
+
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+
+security:
+  jwt:
+    secret: "TestSecretKeyForJWTTokenGenerationAndValidation1234567890AbCdEfGhIjKlMnOpQrStUvWxYz"
+    expiration-ms: 3600000
+    issuer: "test-application"
+    audience: "test-api"
+  
+  public-endpoints:
+    - /api/public/**
+    - /api/auth/**
+  
+  enable-audit-logging: false
+  expose-detailed-errors: true
+
+logging:
+  level:
+    root: WARN
+    com.security: INFO
+    com.sample: INFO
